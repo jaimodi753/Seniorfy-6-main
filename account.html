@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Seniorfy | Account</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <a class="logo" href="index.html">
+            seniorfy<span>.</span>
+        </a>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <!-- <a href="schools.html">Schools</a> -->
+
+            <a href="connections.html">Connections</a>
+
+            <a href="chat.html">Chat</a>
+
+            <a href="account.html" aria-current="page">
+                Account
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="narrow">
+
+            <!-- Login -->
+
+            <div id="loginSection">
+
+                <h1>Welcome back.</h1>
+
+                <p>Log in to your Seniorfy account.</p>
+
+                <form id="loginForm">
+
+                    <label for="loginEmail">
+                        Email address
+                    </label>
+
+                    <input
+                        id="loginEmail"
+                        name="username"
+                        type="email"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <input
+                        id="loginPassword"
+                        name="password"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit">
+                        Log in
+                    </button>
+
+                </form>
+
+                <p>Don't have an account?</p>
+
+                <button
+                    id="showRegister"
+                    class="secondary"
+                >
+                    Create an account
+                </button>
+
+            </div>
+
+
+            <!-- Registration -->
+
+            <div id="registerSection" hidden>
+
+                <h1>Join Seniorfy.</h1>
+
+                <p>Create your student account.</p>
+
+                <form id="registerForm">
+
+                    <label for="registerEmail">
+                        Email address
+                    </label>
+
+                    <input
+                        id="registerEmail"
+                        name="email"
+                        type="email"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="registerPassword">
+                        Password
+                    </label>
+
+                    <input
+                        id="registerPassword"
+                        name="password"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <label for="registerUsername">
+                        Username
+                    </label>
+
+                    <input
+                        id="registerUsername"
+                        type="text"
+                        minlength="3"
+                        maxlength="20"
+                        pattern="[A-Za-z0-9_]{3,20}"
+                        placeholder="Choose a username"
+                        required
+                    >
+
+                    <small>
+                        Use letters, numbers or underscores.
+                        Avoid using your full name.
+                    </small>
+
+                    <button type="submit">
+                        Create account
+                    </button>
+
+                </form>
+
+                <p>Already have an account?</p>
+
+                <button
+                    id="showLogin"
+                    class="secondary"
+                >
+                    Log in
+                </button>
+
+            </div>
+
+
+            <!-- Profile -->
+
+            <div id="profileSection" hidden>
+
+                <div class="profile-summary">
+
+                    <!-- <div
+                        class="profile-avatar"
+                        id="avatar"
+                    >
+                        
+                    </div> -->
+
+                    <h2 id="handle">@student</h2>
+
+                    <p id="schoolGrade"></p>
+
+                    <div class="profile-stats">
+
+                        <div>
+
+                            <strong id="followingCount">
+                                0
+                            </strong>
+
+                            <p>Following</p>
+
+                        </div>
+
+                        <div>
+
+                            <strong id="followerCount">
+                                0
+                            </strong>
+
+                            <p>Followers</p>
+
+                        </div>
+
+                    </div>
+
+                    <button id="editProfile">
+                        Edit profile
+                    </button>
+
+                </div>
+
+
+                <!-- Edit profile -->
+
+                <form id="profileForm" hidden>
+
+                    <h2>Student information</h2>
+
+                    <label for="profileEmail">
+                        Email address
+                    </label>
+
+                    <input
+                        id="profileEmail"
+                        type="email"
+                        readonly
+                    >
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        id="username"
+                        type="text"
+                        minlength="3"
+                        maxlength="20"
+                        pattern="[A-Za-z0-9_]{3,20}"
+                        required
+                    >
+
+                    <label for="grade">
+                        Grade
+                    </label>
+
+                    <select id="grade" required>
+
+                        <option value="">
+                            Select your grade
+                        </option>
+
+                        <option value="8">
+                            8th Grade
+                        </option>
+
+                        <option value="9">
+                            Freshman
+                        </option>
+
+                        <option value="10">
+                            Sophomore
+                        </option>
+
+                        <option value="11">
+                            Junior
+                        </option>
+
+                        <option value="12">
+                            Senior
+                        </option>
+
+                    </select>
+
+
+                    <label for="search">
+                        School or school of interest
+                    </label>
+
+                    <input
+                        id="search"
+                        type="search"
+                        placeholder="Search Delaware schools..."
+                        autocomplete="off"
+                    >
+
+                    <label for="school">
+                        Select your school
+                    </label>
+
+                    <select
+                        id="school"
+                        size="6"
+                        required
+                    >
+                    </select>
+
+                    <p id="count"></p>
+
+                    <label for="bio">
+                        Biography
+                    </label>
+
+                    <textarea
+                        id="bio"
+                        maxlength="150"
+                        placeholder="Tell us about yourself."
+                    ></textarea>
+
+                    <button
+                        type="submit"
+                        id="saveProfile"
+                    >
+                        Save profile
+                    </button>
+
+                </form>
+
+                <button
+                    id="logout"
+                    class="secondary"
+                >
+                    Log out
+                </button>
+
+            </div>
+
+
+            <!-- Status messages -->
+
+            <p id="status" role="status"></p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+            <a class="logo" href="index.html">seniorfy.</a>
+        <h4>Contact</h4>
+        <p>Phone Number: (Deleted due to iGEM application)</p>
+        <a>Email: (Deleted due to iGEM application)</a>
+        <br>
+        <br>
+        <a>Instagram: (Deleted due to iGEM application)</a>
+        <hr>
+          &copy; 2026 - Content on this site is licensed under a
+        <a href="https://creativecommons.org/licenses/by/4.0/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Creative Commons Attribution 4.0 International license
+        </a>.
+    </p>
+
+    <p>
+        The repository used to create this website is available at
+        <a href="YOUR_GITHUB_REPOSITORY_URL"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub
+        </a>.
+    </p>
+    </footer>
+
+
+    <script type="module" src="firebase.js"></script>
+    <script src="navigation.js"></script>
+
+</body>
+
+</html>

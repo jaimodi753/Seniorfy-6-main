@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seniorfy | Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <a class="logo" href="index.html">
+            seniorfy<span>.</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="connections.html">Connections</a>
+            <a href="chat.html" aria-current="page">Chat</a>
+            <a href="account.html">Account</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="chat-page">
+
+            <h1>Messages</h1>
+
+            <p id="chatStatus" role="status">
+                Loading conversations...
+            </p>
+
+            <div class="chat-container">
+
+                <aside class="chat-sidebar">
+
+                    <h3>Conversations</h3>
+
+                    <div id="chatPeers"></div>
+
+                </aside>
+
+                <div class="chat-messages">
+
+                    <div class="chat-heading">
+
+                        <h3 id="chatTitle">
+                            Select a connection
+                        </h3>
+
+                    </div>
+
+                    <div id="chatHistory" role="log"></div>
+
+                    <form id="chatForm" hidden>
+
+                        <label for="chatText">
+                            Choose a message
+                        </label>
+
+                        <select id="chatText"></select>
+
+                        <button type="submit">
+                            Send
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <a class="logo" href="index.html">
+            seniorfy.
+                <a class="logo" href="index.html">seniorfy.</a>
+        <h4>Contact</h4>
+        <p>Phone Number: (Deleted due to iGEM application)</p>
+        <a>Email: (Deleted due to iGEM application)</a>
+        <br>
+        <br>
+        <a>Instagram: (Deleted due to iGEM application)</a>
+        <hr>
+          &copy; 2026 - Content on this site is licensed under a
+        <a href="https://creativecommons.org/licenses/by/4.0/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Creative Commons Attribution 4.0 International license
+        </a>.
+        <p>
+            &copy; 2026 — Content licensed under
+            <a href="https://creativecommons.org/licenses/by/4.0/">
+                Creative Commons Attribution 4.0
+            </a>.
+        </p>
+
+    </footer>
+
+    <script type="module" src="chat.js"></script>
+    <script src="navigation.js"></script>
+
+
+</body>
+
+</html>

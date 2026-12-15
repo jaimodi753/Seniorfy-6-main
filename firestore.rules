@@ -1,0 +1,192 @@
+rules_version = '2';
+
+service cloud.firestore {
+    match /databases/{database}/documents {
+
+        function signedIn() {
+            return request.auth != null;
+        }
+
+        function approvedProfile(uid) {
+            return exists(
+                /databases/$(database)/documents/profiles/$(uid)
+            )
+            && get(
+                /databases/$(database)/documents/profiles/$(uid)
+            ).data.verified == true
+            && get(
+                /databases/$(database)/documents/profiles/$(uid)
+            ).data.schoolId == "pilot_test";
+        }
+
+        function approvedTester() {
+            return signedIn()
+                && approvedProfile(request.auth.uid);
+        }
+
+        match /users/{userId} {
+            allow read, create, update:
+                if signedIn()
+                && request.auth.uid == userId;
+
+            allow delete: if false;
+        }
+
+        match /profiles/{userId} {
+            allow read:
+                if (
+                    signedIn()
+                    && request.auth.uid == userId
+                )
+                || (
+                    approvedTester()
+                    && resource.data.verified == true
+                    && resource.data.schoolId == "pilot_test"
+                );
+
+            allow create:
+                if signedIn()
+                && request.auth.uid == userId
+                && request.resource.data.keys().hasAll([
+                    "username",
+                    "schoolId",
+                    "grade",
+                    "verified",
+                    "mentor",
+                    "status",
+                    "createdAt"
+                ])
+                && request.resource.data.keys().hasOnly([
+                    "username",
+                    "schoolId",
+                    "grade",
+                    "verified",
+                    "mentor",
+                    "status",
+                    "createdAt"
+                ])
+                && request.resource.data.username is string
+                && request.resource.data.username.matches(
+                    "^[a-z0-9_]{3,20}$"
+                )
+                && request.resource.data.schoolId == ""
+                && request.resource.data.grade == null
+                && request.resource.data.verified == false
+                && request.resource.data.mentor == false
+                && request.resource.data.status == "pending"
+                && request.resource.data.createdAt == request.time;
+
+            allow update:
+                if signedIn()
+                && request.auth.uid == userId
+                && resource.data.verified == false
+                && resource.data.status == "pending"
+                && request.resource.data.diff(resource.data)
+                    .affectedKeys().hasOnly([
+                        "username",
+                        "schoolId",
+                        "grade"
+                    ])
+                && request.resource.data.username is string
+                && request.resource.data.username.matches(
+                    "^[a-z0-9_]{3,20}$"
+                )
+                && request.resource.data.schoolId is string
+                && request.resource.data.schoolId.size() <= 200
+                && request.resource.data.schoolId != "pilot_test"
+                && request.resource.data.grade is int
+                && request.resource.data.grade >= 8
+                && request.resource.data.grade <= 12;
+
+            allow delete: if false;
+        }
+
+        match /connections/{connectionId} {
+            allow read:
+                if approvedTester()
+                && (
+                    resource.data.senderId == request.auth.uid
+                    || resource.data.recipientId == request.auth.uid
+                );
+
+            allow create:
+                if approvedTester()
+                && request.resource.data.keys().hasAll([
+                    "senderId",
+                    "recipientId",
+                    "status",
+                    "createdAt"
+                ])
+                && request.resource.data.keys().hasOnly([
+                    "senderId",
+                    "recipientId",
+                    "status",
+                    "createdAt"
+                ])
+                && request.resource.data.senderId == request.auth.uid
+                && request.resource.data.recipientId is string
+                && request.resource.data.recipientId != request.auth.uid
+                && approvedProfile(request.resource.data.recipientId)
+                && connectionId ==
+                    request.auth.uid + "_" +
+                    request.resource.data.recipientId
+                && request.resource.data.status == "pending"
+                && request.resource.data.createdAt == request.time;
+
+            allow update:
+                if approvedTester()
+                && approvedProfile(resource.data.senderId)
+                && resource.data.recipientId == request.auth.uid
+                && resource.data.status == "pending"
+                && request.resource.data.status == "accepted"
+                && request.resource.data.diff(resource.data)
+                    .affectedKeys().hasOnly(["status"]);
+
+            allow delete:
+                if approvedTester()
+                && (
+                    resource.data.senderId == request.auth.uid
+                    || resource.data.recipientId == request.auth.uid
+                );
+        }
+
+        match /reports/{reportId} {
+            allow create:
+                if approvedTester()
+                && request.resource.data.keys().hasAll([
+                    "reporterId",
+                    "reportedId",
+                    "reason",
+                    "status",
+                    "createdAt"
+                ])
+                && request.resource.data.keys().hasOnly([
+                    "reporterId",
+                    "reportedId",
+                    "reason",
+                    "status",
+                    "createdAt"
+                ])
+                && request.resource.data.reporterId == request.auth.uid
+                && request.resource.data.reportedId is string
+                && request.resource.data.reportedId != request.auth.uid
+                && approvedProfile(request.resource.data.reportedId)
+                && request.resource.data.reason in [
+                    "Bullying",
+                    "Harassment",
+                    "Impersonation",
+                    "Inappropriate behavior",
+                    "Spam",
+                    "Other"
+                ]
+                && request.resource.data.status == "pending"
+                && request.resource.data.createdAt == request.time;
+
+            allow read, update, delete: if false;
+        }
+
+        match /{document=**} {
+            allow read, write: if false;
+        }
+    }
+}

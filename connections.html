@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Seniorfy | Connections</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+
+        <a class="logo" href="index.html">
+            seniorfy<span>.</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <!-- <a href="schools.html">Schools</a> -->
+
+            <a href="connections.html" aria-current="page">
+                Connections
+            </a>
+
+            <a href="chat.html">Chat</a>
+
+            <a href="account.html">Account</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Connections Page -->
+
+    <main>
+
+        <section class="narrow">
+
+            <p class="kicker">
+                YOUR STUDENT COMMUNITY
+            </p>
+
+            <h1>Connections</h1>
+
+            <p>
+                Build a supportive school network.
+                Connect with students, discover mentors,
+                and help each other succeed.
+            </p>
+
+
+            <!-- Followers and Following -->
+
+            <div class="stats">
+
+                <div>
+
+                    <strong id="followerCount">0</strong>
+
+                    <br>
+
+                    Followers
+
+                </div>
+
+                <div>
+
+                    <strong id="followingCount">0</strong>
+
+                    <br>
+
+                    Following
+
+                </div>
+
+            </div>
+
+
+            <!-- Connections Tabs -->
+
+            <div class="tabs">
+
+                <button
+                    type="button"
+                    class="active"
+                    data-tab="discover">
+
+                    Suggested for you
+
+                </button>
+
+                <button
+                    type="button"
+                    data-tab="followers">
+
+                    Followers
+
+                </button>
+
+                <button
+                    type="button"
+                    data-tab="following">
+
+                    Following
+
+                </button>
+
+                <button
+                    type="button"
+                    data-tab="requests">
+
+                    Requests
+
+                </button>
+
+            </div>
+
+
+            <!-- Student Search -->
+
+            <label for="studentSearch">
+                Find a student
+            </label>
+
+            <input
+                type="search"
+                id="studentSearch"
+                placeholder="Search by username..."
+                autocomplete="off"
+            >
+
+
+            <!-- Connection Status -->
+
+            <p id="connectionStatus" role="status">
+
+                Loading your community...
+
+            </p>
+
+
+            <!-- Firebase Student Results -->
+
+            <div id="studentResults"></div>
+
+
+            <!-- Profile Management -->
+
+            <hr>
+
+            <p>
+
+                Want to update your account information?
+
+                <a href="account.html">
+                    Manage your profile
+                </a>
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <a class="logo" href="index.html">
+            seniorfy.
+        </a>
+        <a class="logo" href="index.html">seniorfy.</a>
+        <h4>Contact</h4>
+        <p>Phone Number: (Deleted due to iGEM application)</p>
+        <a>Email: (Deleted due to iGEM application)</a>
+        <br>
+        <br>
+        <a>Instagram: (Deleted due to iGEM application)</a>
+        <hr>
+          &copy; 2026 - Content on this site is licensed under a
+        <a href="https://creativecommons.org/licenses/by/4.0/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Creative Commons Attribution 4.0 International license
+        </a>.
+
+        <p>
+
+            &copy; 2026 - Content on this site is licensed under a
+
+            <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Creative Commons Attribution 4.0 International license
+
+            </a>.
+
+        </p>
+
+        <p>
+
+            The repository used to create this website is available at
+
+            <a
+                href="YOUR_GITHUB_REPOSITORY_URL"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                GitHub
+
+            </a>.
+
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script type="module" src="connections.js"></script>
+
+    <script src="navigation.js"></script>
+
+</body>
+
+</html>
